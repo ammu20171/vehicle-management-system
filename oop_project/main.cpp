@@ -42,6 +42,7 @@ public:
 
     int getYear() const { return year; }
     void setYear(int y) { year = y; }
+    string getName() const { return name; }
 
     // Friend function declaration
     friend void showVehicleSecret(const Vehicle& v);
@@ -175,18 +176,37 @@ public:
 // =============================================================
 // Main Function to execute the project
 // =============================================================
-int main() {
-    cout << "===========================================" << endl;
-    cout << "   C++ OOP Complete Concepts Showcase" << endl;
-    cout << "===========================================\n" << endl;
-
-    cout << "Total Vehicles currently (static counter): " << Vehicle::totalVehicles << "\n" << endl;
+int main(int argc, char* argv[]) {
+    // Check for json argument
+    bool jsonOutput = false;
+    for (int i = 1; i < argc; ++i) {
+        if (string(argv[i]) == "--json") {
+            jsonOutput = true;
+        }
+    }
 
     // Instantiating objects to demonstrate Single, Hierarchical, Multilevel, Multiple, and Hybrid inheritance
     Car myCar("Toyota", "Camry", 2021, 9901, 4, "Hybrid Gas");
     SportsCar mySportsCar("Porsche", "911", 2024, 9902, 4, "Premium Petrol", 195);
     AirVehicle myPlane("Cessna", "172", 2015, 9903, 14000);
     FlyingCar myFutureCar("AeroMobil", "4.0", 2028, 9904, 4, 12000);
+    
+    // If we only want JSON data, print it and exit early
+    if (jsonOutput) {
+        cout << "[\n";
+        cout << "  { \"type\": \"Car\", \"brand\": \"" << myCar.getBrand() << "\", \"name\": \"" << myCar.getName() << "\", \"year\": " << myCar.getYear() << ", \"specs\": \"4 wheels, Hybrid Gas\" },\n";
+        cout << "  { \"type\": \"SportsCar\", \"brand\": \"" << mySportsCar.getBrand() << "\", \"name\": \"" << mySportsCar.getName() << "\", \"year\": " << mySportsCar.getYear() << ", \"specs\": \"4 wheels, Premium Petrol, 195 mph\" },\n";
+        cout << "  { \"type\": \"AirVehicle\", \"brand\": \"" << myPlane.getBrand() << "\", \"name\": \"" << myPlane.getName() << "\", \"year\": " << myPlane.getYear() << ", \"specs\": \"Max Alt 14000 ft\" },\n";
+        cout << "  { \"type\": \"FlyingCar\", \"brand\": \"" << myFutureCar.getBrand() << "\", \"name\": \"" << myFutureCar.getName() << "\", \"year\": " << myFutureCar.getYear() << ", \"specs\": \"4 wheels, Max Alt 12000 ft, Capable of hybrid travel\" }\n";
+        cout << "]\n";
+        return 0;
+    }
+
+    cout << "===========================================" << endl;
+    cout << "   C++ OOP Complete Concepts Showcase" << endl;
+    cout << "===========================================\n" << endl;
+
+    cout << "Total Vehicles currently (static counter): " << Vehicle::totalVehicles << "\n" << endl;
 
     cout << "Total Vehicles after instantiations: " << Vehicle::totalVehicles << "\n" << endl;
 

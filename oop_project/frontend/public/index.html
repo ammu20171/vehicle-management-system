@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C++ OOP Showcase</title>
+    <!-- Modern Typography: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-animation">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1>C++ <span>OOPS Architecture</span></h1>
+            <p>Vehicle Management System Interactive Showcase</p>
+        </header>
+
+        <section class="controls">
+            <button id="fetchDataBtn" class="btn primary-btn">
+                <span class="icon">🚀</span> Execute C++ Backend & Fetch DB
+            </button>
+            <div id="statusIndicator" class="status-indicator">Ready</div>
+        </section>
+
+        <section class="form-section">
+            <form id="addVehicleForm" class="glass-form">
+                <div class="form-header">
+                    <h2 id="formTitle">Add to Database</h2>
+                    <p id="formDesc">Submitting this form persists the vehicle to the SQLite Database</p>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="vType">Vehicle Type</label>
+                        <select id="vType" required>
+                            <option value="Car">Car</option>
+                            <option value="SportsCar">SportsCar</option>
+                            <option value="AirVehicle">AirVehicle</option>
+                            <option value="FlyingCar">FlyingCar</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="vBrand">Brand</label>
+                        <input type="text" id="vBrand" placeholder="e.g. Tesla" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="vName">Name / Model</label>
+                        <input type="text" id="vName" placeholder="e.g. Model S" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="vYear">Year</label>
+                        <input type="number" id="vYear" placeholder="e.g. 2024" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="vSpecs">Specifications</label>
+                        <input type="text" id="vSpecs" placeholder="e.g. 4 wheels, Electric, autopilot">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" id="submitVehicleBtn" class="btn secondary-btn">
+                        <span class="icon">➕</span> Save to Database
+                    </button>
+                    <button type="button" id="cancelEditBtn" class="btn" style="display: none; background: transparent; border: 1px solid var(--glass-border); color: var(--text-secondary);">
+                        Cancel Edit
+                    </button>
+                    <div id="formStatus" class="form-status"></div>
+                </div>
+            </form>
+        </section>
+
+        <section class="grid-container" id="vehicleGrid">
+            <!-- Dynamic content will be injected here -->
+            <div class="empty-state">
+                <p>Click "Execute C++ Backend" to compile and fetch vehicle data.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>Built with C++ backend and a standard Node.js proxy.</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
